@@ -44,7 +44,6 @@ final readonly class GitLabSource implements ReviewSource
             ?Json $list,
             ?string $error,
         ) use ($project, $onDone): void {
-            // @mago-expect lint:literal-named-argument -- a variadic, which cannot take a named argument: mago#2741
             $iid = $list?->at(0, 'iid')->int();
             if (null === $iid) {
                 $onDone(null, $error);
@@ -120,7 +119,6 @@ final readonly class GitLabSource implements ReviewSource
 
     private static function review(Json $mr, Json $discussions): Review
     {
-        // @mago-expect lint:literal-named-argument -- a variadic, which cannot take a named argument: mago#2741
         $head = $mr->at('diff_refs', 'head_sha')->string();
         $threads = [];
         $conversation = [];
@@ -154,11 +152,9 @@ final readonly class GitLabSource implements ReviewSource
             (string) $mr->at('title')->string(),
             $threads,
             $conversation,
-            // @mago-expect lint:literal-named-argument -- a variadic, which cannot take a named argument: mago#2741
             baseSha: $mr->at('diff_refs', 'base_sha')->string(),
             headSha: $head,
             url: $mr->at('web_url')->string(),
-            // @mago-expect lint:literal-named-argument -- a variadic, which cannot take a named argument: mago#2741
             startSha: $mr->at('diff_refs', 'start_sha')->string(),
         );
     }
@@ -174,7 +170,6 @@ final readonly class GitLabSource implements ReviewSource
 
     private static function note(Json $note): Comment
     {
-        // @mago-expect lint:literal-named-argument -- a variadic, which cannot take a named argument: mago#2741
         return new Comment($note->at('author', 'username')->string() ?? '?', (string) $note->at('body')->string(), (string) $note->at('created_at')->string());
     }
 }
